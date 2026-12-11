@@ -3,33 +3,28 @@ media:
     label: Member photos
     input: images/members
     output: /images/members
-    categories: [image]
   - name: project-images
     label: Project images
     input: images/projects
     output: /images/projects
-    categories: [image]
   - name: site-images
     label: Site images
     input: images
     output: /images
-    categories: [image]
   - name: insight-images
     label: Insight images
     input: images/insights
     output: /images/insights
-    categories: [image]
 
 content:
   - name: team
     label: Team members
     type: file
     path: _data/team.yml
-    format: yaml
     list: true
     view:
       primary: name
-      sort: order
+      sort: [order]
       order: asc
     fields:
       - name: name
@@ -54,11 +49,10 @@ content:
     label: Projects
     type: file
     path: _data/projects.yml
-    format: yaml
     list: true
     view:
       primary: title
-      sort: order
+      sort: [order]
       order: asc
     fields:
       - name: title
@@ -83,14 +77,14 @@ content:
     filename: "{primary}.md"
     view:
       primary: title
-      sort: date
+      sort: [date]
       order: desc
     fields:
       - name: title
         type: string
         label: Title
       - name: date
-        type: datetime
+        type: date
         label: Publication date
       - name: description
         type: text
@@ -107,11 +101,35 @@ content:
         type: rich-text
         label: Content
 
+  - name: pages
+    label: Pages
+    type: collection
+    path: _pages
+    filename: "{primary}.md"
+    fields:
+      - name: layout
+        type: string
+        label: Layout
+      - name: title
+        type: string
+        label: Title
+      - name: subtitle
+        type: string
+        label: Subtitle
+      - name: description
+        type: text
+        label: Description
+      - name: permalink
+        type: string
+        label: Permalink
+      - name: body
+        type: rich-text
+        label: Content
+
   - name: site
     label: Site settings
     type: file
     path: _config.yml
-    format: yaml
     fields:
       - name: title
         type: string
@@ -134,3 +152,7 @@ content:
       - name: year
         type: string
         label: Copyright year
+
+settings:
+  content:
+    merge: true
